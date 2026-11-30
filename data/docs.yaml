@@ -13,6 +13,7 @@ surface_routes:
   plugin-hook: plugin
   agent-hooks: sync
   git-hook-env: git
+  prompt-submit: sync
 
 nav:
   - group: Get started
