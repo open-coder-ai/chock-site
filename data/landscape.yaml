@@ -14,7 +14,7 @@
 #   unless the chock quotes hash to `chock_quotes_sha256`, so none changes by accident.
 # - No superlatives, no pricing, no claim of a tier the engine's data does not give.
 
-chock_quotes_sha256: 60b265faa5dc88871f5ea7c29aea4396b1de54476239ac2007cb1d817e4e6a1d
+chock_quotes_sha256: 77517b61b940913975e09ecf3f033b848d493b246f86af59421dd491f13e0e40
 
 texts:
   how_heading: How to read this page
@@ -83,7 +83,7 @@ layers:
     chock_quotes:
       - file: docs/concepts.md
         section: "Enforcement surface"
-        quote: "Chock models nine: `ambient-rule`, `git-hook`, `ci-gate`, `pre-tool-use`, `stop`, `agent-hooks`, `managed-setting`, `gateway`, `mcp-gateway`."
+        quote: "Chock models ten: `ambient-rule`, `git-hook`, `ci-gate`, `pre-tool-use`, `stop`, `prompt-submit`, `agent-hooks`, `managed-setting`, `gateway`, `mcp-gateway`."
       - file: README.md
         section: "Guardrails, not guarantees"
         quote: "`commit` is a git hook or CI gate that exits non-zero."
@@ -114,7 +114,7 @@ layers:
     layer_quotes:
       - file: docs/concepts.md
         section: "Enforcement surface"
-        quote: "Chock models nine: `ambient-rule`, `git-hook`, `ci-gate`, `pre-tool-use`, `stop`, `agent-hooks`, `managed-setting`, `gateway`, `mcp-gateway`."
+        quote: "Chock models ten: `ambient-rule`, `git-hook`, `ci-gate`, `pre-tool-use`, `stop`, `prompt-submit`, `agent-hooks`, `managed-setting`, `gateway`, `mcp-gateway`."
       - file: docs/agentic-risk-coverage.md
         section: "What Chock does not do — stated plainly"
         quote: "Watching an agent after the fact is an EDR product's job"

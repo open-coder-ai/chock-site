@@ -290,7 +290,7 @@ def test_snapshot_check_refuses_a_checkout_of_another_version(
     monkeypatch.setattr(agentseamdoc, "snapshot", lambda *args: {})
     args = SimpleNamespace(agentseam=tmp_path, data=DATA, check=True)
     assert agentseamdoc._snapshot_main(args) == 1
-    assert "is version 9.9.9, the snapshot records 0.4.1" in capsys.readouterr().err
+    assert "is version 9.9.9, the snapshot records 0.5.0" in capsys.readouterr().err
 
 
 def test_a_checkout_without_a_version_is_refused(tmp_path) -> None:
