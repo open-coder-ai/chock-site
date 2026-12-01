@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "engine": "cd5ab4b5459588a51175b062f9fa6e50138e1d58",
-  "catalog": "ca64f253a326da6e1226d56f7457a67b014ff519",
+  "catalog": "1509086e5bee4e5704c789ef97250af5825999ff",
   "examples": [
     {
       "step": 1,
@@ -11,14 +11,14 @@
     },
     {
       "step": 2,
-      "command": "chock add protect-main-branch --ref ca64f253a326da6e1226d56f7457a67b014ff519",
-      "output": "Added protect-main-branch to .agents/policies/protect-main-branch\n  from https://github.com/open-coder-ai/chock-catalog at ca64f253a326da6e1226d56f7457a67b014ff519\n  sha256 0a5d5865b6258b60dea44d05e38bcd58506ac50c13123d35e88a69a598e9aacd\nINDEX.md: ~314 tokens (chars/4, max 2000)\nCompiled. Run `chock sync --repo .` to activate commit-time enforcement.",
+      "command": "chock add protect-main-branch --ref 1509086e5bee4e5704c789ef97250af5825999ff",
+      "output": "Added protect-main-branch to .agents/policies/protect-main-branch\n  from https://github.com/open-coder-ai/chock-catalog at 1509086e5bee4e5704c789ef97250af5825999ff\n  sha256 0a5d5865b6258b60dea44d05e38bcd58506ac50c13123d35e88a69a598e9aacd\nINDEX.md: ~314 tokens (chars/4, max 2000)\nCompiled. Run `chock sync --repo .` to activate commit-time enforcement.",
       "exit": 0
     },
     {
       "step": 3,
-      "command": "chock add scan-secrets --ref ca64f253a326da6e1226d56f7457a67b014ff519 --verify-sha b1fe6c00141729f7e8d05abac2f27fcf6a3c6e651f5f48ec2ab175175d32970c",
-      "output": "Added scan-secrets to .agents/policies/scan-secrets\n  from https://github.com/open-coder-ai/chock-catalog at ca64f253a326da6e1226d56f7457a67b014ff519\n  sha256 b1fe6c00141729f7e8d05abac2f27fcf6a3c6e651f5f48ec2ab175175d32970c\nINDEX.md: ~428 tokens (chars/4, max 2000)\nCompiled. Run `chock sync --repo .` to activate commit-time enforcement.",
+      "command": "chock add scan-secrets --ref 1509086e5bee4e5704c789ef97250af5825999ff --verify-sha b1fe6c00141729f7e8d05abac2f27fcf6a3c6e651f5f48ec2ab175175d32970c",
+      "output": "Added scan-secrets to .agents/policies/scan-secrets\n  from https://github.com/open-coder-ai/chock-catalog at 1509086e5bee4e5704c789ef97250af5825999ff\n  sha256 b1fe6c00141729f7e8d05abac2f27fcf6a3c6e651f5f48ec2ab175175d32970c\nINDEX.md: ~428 tokens (chars/4, max 2000)\nCompiled. Run `chock sync --repo .` to activate commit-time enforcement.",
       "exit": 0
     },
     {
