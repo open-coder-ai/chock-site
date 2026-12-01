@@ -5,7 +5,7 @@ Adapters are data (`src/agentseam/data/vendors/<agent>.json`, validated against 
 small family module when a vendor speaks a new dialect. The matrix is data too, and
 `matrix.enforcement_level(agent, event)` is the authority for every grade below.
 
-*324 cells (27 agents by 12 events), from `matrix.enforcement_level()` run at `a100491`: 203 none, 74 detect, 45 best-effort, 2 enforceable, 0 enforced.*
+*351 cells (27 agents by 13 events), from `matrix.enforcement_level()` run at `a100491`: 229 none, 74 detect, 46 best-effort, 2 enforceable, 0 enforced.*
 
 | Level | Meaning | Agents at `pre_tool` today |
 |---|---|---|

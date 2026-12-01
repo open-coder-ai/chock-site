@@ -86,6 +86,7 @@ upstream:
     - 'live probe: PreToolUse refused `…` on the PowerShell tool and no commit was made ('
     - 'live probe: the repo''s PreToolUse hook refused `…` and no commit was made, after t'
     - 'live probe: the repo''s beforeShellExecution hook refused `…` and no commit was mad'
+    - live probe of a `…` gate at UserPromptSubmit.
   - source: chock src/chock/packs/_skills/policy-init/SKILL.md (quoted in data/docs-source)
     starts:
     - 'classify(request) using `…`; present user_facing_class:'
@@ -109,6 +110,7 @@ upstream:
     - 'ask: exit 3 of a guard, script or agent-event'
     - pre-commit, pre-push and commit-msg run the
     - 'warn: exit 4 of a script or agent-event gate,'
+    - commit and push replay the policy's gate as the git hook would.
   - source: chock src/chock/validation/schemas/manifest.hook.json
     starts:
     - 'on'' is authoritative: the compiler wires'
@@ -160,3 +162,6 @@ upstream:
   - source: chock-catalog base/token-efficiency/manifest.yaml
     starts:
     - 'avoid: wasting context window on low-signal'
+  - source: chock-catalog base/scan-secrets/manifest.yaml
+    starts:
+    - 'tc-001 changes from block to allow:'

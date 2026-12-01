@@ -5,7 +5,7 @@
   "summary": "Which emitter of chock compile writes each hook point, and the file chock sync installs for it.",
   "intro": "A hook point is where a compiled control runs. The chock compile command hands each policy to one emitter per hook point. Then chock sync installs what the emitters wrote. Each arrow out of chock compile names the hook points that emitter writes, as the engine's compiler maps them.",
   "pins": {
-    "chock": "5088f2f17df0c10b3269a68685a3500ffea6516a"
+    "chock": "cd5ab4b5459588a51175b062f9fa6e50138e1d58"
   },
   "canvas": {
     "width": 1000,
@@ -67,6 +67,16 @@
       "w": 150,
       "source": "chock/src/chock/compile/emitters/in_agent.py",
       "card": "Hook fragments for every wired vendor. The `pre-tool-use` hook point refuses a call before it runs. The `stop` hook point reads what the turn left in the worktree and earns no coverage word. The `agent-hooks` hook point is the same deny for Copilot CLI and VS Code agent mode."
+    },
+    {
+      "id": "prompt-submit",
+      "label": "Prompt emitter",
+      "kind": "code",
+      "x": 505,
+      "y": 170,
+      "w": 150,
+      "source": "chock/src/chock/compile/emitters/in_agent_prompt_submit.py",
+      "card": "Hook fragments for the `prompt-submit` hook point. A gate that runs on `prompt_submit` checks the prompt a person submits, before the model reads it. Only agents whose hook can refuse a prompt get an entry."
     },
     {
       "id": "ambient",
@@ -173,6 +183,16 @@
     },
     {
       "from": "compile",
+      "to": "prompt-submit",
+      "label": "prompt-submit",
+      "code": true,
+      "label_at": [
+        580,
+        160
+      ]
+    },
+    {
+      "from": "compile",
       "to": "ambient",
       "label": "ambient-rule",
       "code": true,
@@ -205,6 +225,12 @@
     },
     {
       "from": "in-agent",
+      "to": "agenthooks",
+      "label": "chock sync",
+      "code": true
+    },
+    {
+      "from": "prompt-submit",
       "to": "agenthooks",
       "label": "chock sync",
       "code": true
