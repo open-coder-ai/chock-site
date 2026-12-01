@@ -157,8 +157,13 @@ jobs:
           key: playwright-${{ runner.os }}-${{ steps.pw.outputs.image }}-${{ steps.pw.outputs.version }}
       - if: steps.pw-cache.outputs.cache-hit == 'true'
         run: |
-          if ! sudo dpkg -i "$HOME"/playwright-debs/*.deb; then
+          # apt orders and upgrades the cached files together; dpkg -i does not, and on a
+          # newer runner image a file in the cache (libasound2-data) conflicts with the
+          # image's older libasound2t64, leaving the package set broken.
+          if ! sudo apt-get install -y "$HOME"/playwright-debs/*.deb; then
             echo "::warning::cached .deb files did not install; falling back to apt"
+            sudo dpkg --configure -a
+            sudo apt-get install -y --fix-broken
             python -m playwright install-deps chromium
           fi
           python -m playwright install chromium
