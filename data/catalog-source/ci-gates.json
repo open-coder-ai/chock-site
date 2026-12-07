@@ -42,6 +42,7 @@
       "Install Chock and the lint tooling",
       "Registry matches the policies on disk",
       "Installed policies trail, never lead, what this catalog publishes",
+      "Production policies have a measurement on record",
       "Workflow triggers cannot hand fork code our secrets",
       "Compiled artifacts match their manifests",
       "Published policies are current Agent Plugins packages",

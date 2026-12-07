@@ -29,8 +29,8 @@ CHOCK_QUOTES = [
     "`commit` is a git hook or CI gate that exits non-zero.",
     "Identity platforms and gateways own runtime credentials and quotas.",
     (
-        "Chock models nine: `ambient-rule`, `git-hook`, `ci-gate`, `pre-tool-use`, `stop`,"
-        " `agent-hooks`, `managed-setting`, `gateway`, `mcp-gateway`."
+        "Chock models ten: `ambient-rule`, `git-hook`, `ci-gate`, `pre-tool-use`, `stop`,"
+        " `prompt-submit`, `agent-hooks`, `managed-setting`, `gateway`, `mcp-gateway`."
     ),
     "`commit` is a git hook or CI gate that exits non-zero.",
     "A **policy** is a self-contained folder under `.agents/policies/<id>/`",
@@ -39,8 +39,8 @@ CHOCK_QUOTES = [
         " pre-tool hook: best-effort, and it fails open."
     ),
     (
-        "Chock models nine: `ambient-rule`, `git-hook`, `ci-gate`, `pre-tool-use`, `stop`,"
-        " `agent-hooks`, `managed-setting`, `gateway`, `mcp-gateway`."
+        "Chock models ten: `ambient-rule`, `git-hook`, `ci-gate`, `pre-tool-use`, `stop`,"
+        " `prompt-submit`, `agent-hooks`, `managed-setting`, `gateway`, `mcp-gateway`."
     ),
     "Watching an agent after the fact is an EDR product's job",
     "`commit` is a git hook or CI gate that exits non-zero.",
