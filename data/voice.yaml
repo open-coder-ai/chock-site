@@ -371,6 +371,7 @@ upstream:
   sentences:
   - The client's version, compared with what agentseam witnessed
   - 'Also run chock''s own hook commands, only those byte-equal to what this engine renders and only when the launcher and runtime are this engine''s, as the client''s config file writes them, from the repo: pre-tool once on the first refusing eval case of the first policy they run (it must refuse) and once on `echo chock-doctor-live` (it must allow); prompt-submit likewise on a policy''s refusing eval prompt and `hello`.'
+  - Compare today's rows with a saved `chock doctor --json` and print, per target and concern (hooks, permission mode, sandbox, network rules, tool filters), still applies, stopped or unknown; exit 1 when any is stopped.
 - source: chock src/chock/gatelog.py
   sentences:
   - 'Info: only decisions a policy made; debug: allows too'
@@ -440,6 +441,7 @@ upstream:
   - 'Tool_use and stop only: the text an edit introduces, path -> text, for a gate that judges an edit''s own lines.'
   - 'warn: exit 4 of a script or agent-event gate, or a warn gate at any event; at stop an ask gate warns.'
   - 'Prompt_submit only: the prompt text the gate judges.'
+  - With head_files, repo_files, files or branch the guard runs in the repo they build (committed, untracked or modified, staged, on that branch); with none it runs in an empty repo.
 - source: chock src/chock/validation/schemas/manifest.hook.json
   sentences:
   - 'A script and a shell guard (implementations/<policy_id>.{sh,py}, found by name) never see an Edit/Write; their write-path door is a hook.gate whose ''on'' includes tool_use: kind script for logic, or a path gate (content_regex, forbidden_path_regex, content_pattern ''(?!)'').'
