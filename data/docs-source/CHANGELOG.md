@@ -1,3 +1,8 @@
+## 1.4.0 - 2026-12-09
+
+- `chock doctor --since before.json` compares today's doctor rows with a saved `--json` run and prints, per target and concern (hooks, permission mode, sandbox, network rules, tool filters), `still applies`, `stopped` or `unknown`. A concern no row reads is `unknown`; exit 1 only when a concern `stopped`. `--json` now records `client_version` when `--client-version` is given.
+- An eval `command` case that declares `head_files`, `repo_files`, `files` or `branch` now runs the policy's guard in the repository those fields build (committed files, untracked or modified files, staged files, branch), so a shell guard whose verdict depends on repo state can have an executable case. A `command` case that declares none of them runs as before, in an empty repository.
+
 ## 1.3.0 - 2026-11-30
 
 - A picture of where each coding agent can be stopped (`docs/assets/readme/v2/agents.png`), derived into
@@ -1208,12 +1213,3 @@
   of `policies.disabled` are read (an alias-built nested value is no longer stringified), and
   the guidance config's nesting limit is measured on parser events, so compact block nesting is refused
   like bracket and indent nesting.
-
-## 0.15.2 — Script hashes skip Python bytecode
-
-- **Script hashes skip Python bytecode.** A `.py` guard that imports a sibling package makes
-  Python write `__pycache__` into `implementations/` the first time it runs. The registry scan
-  and the determinism check hashed those `.pyc` files, so `chock registry scan` drifted as soon
-  as `chock check --only evals` had run a guard. Both now hash only shipped files, through one
-  predicate. The shellcheck sweep also leaves `*.py` guards out: their sh trampoline header made
-  discovery by shebang hand their Python bodies to shellcheck.
