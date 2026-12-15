@@ -48,4 +48,5 @@ def test_page_does_not_embed_the_entries(built) -> None:
     page = _page(built, "index.html")
     body = CHANGELOG.split("\n", 1)[1]
     assert len(page.encode()) < 20_000
-    assert body.strip().splitlines()[2] not in page
+    first_line = next(line for line in body.splitlines() if line.strip())
+    assert first_line not in page
