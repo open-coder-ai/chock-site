@@ -222,7 +222,6 @@ def site_dict(site: Site) -> dict[str, Any]:
                     for client, about in site.data["builder_clients"]["clients"].items()
                 },
                 **({"status": p.status} if p.status else {}),
-                "source_url": p.source_url,
                 "enforces": p.enforces,
                 "examples": [
                     {"word": e.word, "prompt": e.prompt, "command": e.command}
