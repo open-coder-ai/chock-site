@@ -219,9 +219,6 @@ upstream:
 - source: agentseam src/agentseam/probe/recorded_driver.py
   sentences:
   - 'reference'', ''recorded'', ''harness'' (the invocation agentseam.harness records for --agent), or a shell template containing {prompt}; default: ''recorded'' if a recording covers --agent at --event, else ''reference'''
-- source: chock CHANGELOG.md version headings (from data/docs-source)
-  sentences:
-  - 0.15.2 — Script hashes skip Python bytecode
 - source: chock README.md (quoted from data/docs-source)
   sentences:
   - '`in-agent` is the agent''s pre-tool hook: best-effort, and it fails open.'
@@ -374,6 +371,7 @@ upstream:
   sentences:
   - The client's version, compared with what agentseam witnessed
   - 'Also run chock''s own hook commands, only those byte-equal to what this engine renders and only when the launcher and runtime are this engine''s, as the client''s config file writes them, from the repo: pre-tool once on the first refusing eval case of the first policy they run (it must refuse) and once on `echo chock-doctor-live` (it must allow); prompt-submit likewise on a policy''s refusing eval prompt and `hello`.'
+  - Compare today's rows with a saved `chock doctor --json` and print, per target and concern (hooks, permission mode, sandbox, network rules, tool filters), still applies, stopped or unknown; exit 1 when any is stopped.
 - source: chock src/chock/gatelog.py
   sentences:
   - 'Info: only decisions a policy made; debug: allows too'
@@ -443,6 +441,7 @@ upstream:
   - 'Tool_use and stop only: the text an edit introduces, path -> text, for a gate that judges an edit''s own lines.'
   - 'warn: exit 4 of a script or agent-event gate, or a warn gate at any event; at stop an ask gate warns.'
   - 'Prompt_submit only: the prompt text the gate judges.'
+  - With head_files, repo_files, files or branch the guard runs in the repo they build (committed, untracked or modified, staged, on that branch); with none it runs in an empty repo.
 - source: chock src/chock/validation/schemas/manifest.hook.json
   sentences:
   - 'A script and a shell guard (implementations/<policy_id>.{sh,py}, found by name) never see an Edit/Write; their write-path door is a hook.gate whose ''on'' includes tool_use: kind script for logic, or a path gate (content_regex, forbidden_path_regex, content_pattern ''(?!)'').'
@@ -581,14 +580,11 @@ upstream:
   sentences:
   - 'Blocks newly added test skips, focus markers and runner options that hide tests: pytest/unittest skips, non-strict xfail, importorskip; JS skip/only/todo/fixme, x/f prefixes; JUnit Disabled/Assume; Go Skip, Short(); Rust ignore; RSpec, PHPUnit, C#, Swift skips; --deselect/-k not, collect_ignore, jest testPathIgnorePatterns.'
   - 'Blocks newly added test skips, focus markers and runner options that hide tests: pytest/unittest skips, non-strict xfail, importorskip; JS…'
-  - 'Other languages by extension: JS/TS `skip/only/todo/fixme/skipIf/runIf` on any it/describe/test chain (`it.concurrent.skip`, `describe.skip.each`), `.each(table).skip` matched as a group, `it/test.fails`, `x`/`f` prefixes (`xtest`, `fit`, `fdescribe`), mocha `this.skip()`; JVM `@Disabled*`, `@Ignore*`, `@EnabledIf/On/For*`, `Assume*`/`assume*`/`assumingThat`, TestNG `enabled = false`/`SkipException`, Kotest `xtest`/`config(enabled = false)`; Go `.Skip*()` on a testing receiver and `testing.Short()` guards that return or skip; Rust `#[ignore]` and `cfg_attr(..., ignore)` in every .rs file (the attribute only marks tests); Ruby statement-initial `x`/`f` prefixes, `skip`, `pending`, and `:skip`/`skip:`/`focus:` example metadata; PHPUnit `markTestSkipped/Incomplete`; C# `[Fact/Theory(Skip=)]`, `[Ignore]`, `[Explicit]`, `Skip.If`, `Assert.Ignore/Inconclusive`, `Assume.*`; Swift `XCTSkip*`, `XCTExpectFailure`, `.disabled(`.'
-  - 'Runner configs anywhere by base name: pytest.ini, pytest.toml, pyproject.toml, setup.cfg, tox.ini lines (in a pytest section, or running pytest) with `--deselect`, `--ignore`/`--ignore-glob` (not `--ignore-installed`) or `-k ... not`; conftest.py `collect_ignore`/`collect_ignore_glob` entries, `pytest_ignore_collect`, and item removal or `pytest_deselected` in `pytest_collection_modifyitems`; jest.config.* and package.json `testPathIgnorePatterns`, one finding per entry (Jest''s default `/node_modules/` aside), the whole list when an entry is not a string.'
   - 'Runs: commit, agent write, turn''s end; only additions judged.'
   - 'Waiver: ''chock: allow test-skip'' same line; agent: only if in HEAD.'
 - source: chock-catalog base/block-unapproved-egress/manifest.yaml
   sentences:
   - 'Best-effort guard on the tool channel: blocks sending data to a host outside the allowlist (.chock/egress-allowlist.txt, else a built-in registry list): curl/wget/iwr uploads, nc/socat/telnet, scp/rsync/sftp, ssh commands, aws/gsutil/az uploads, git push|remote add URLs, $(..)/$VAR in a URL or host.'
-  - '`0.2.6` · `2026-10-25` · Hardening (SR-2d2d): the project allowlist search stops at the first directory holding `.git` and never reads a file above it; with no `.git` above the working directory only the working directory is searched.'
 - source: chock-catalog base/block-unguarded-agent-spawn/manifest.yaml
   sentences:
   - 'Refuses agents with safety off: claude --dangerously-skip-permissions, bypassPermissions, wildcard --allowedTools; codex --full-auto, --yolo, -a never, danger-full-access; gemini --yolo; cursor-agent --force; aider --yes-always; copilot --allow-all-tools; amp, cline, goose, opencode auto-approve; DeepSeek Harness 127.0.0.1:3080/api calls lifting sandbox/approvals (CVE-2026-82533).'
@@ -677,11 +673,6 @@ upstream:
 - source: chock-catalog base/protect-commit-privacy/manifest.yaml
   sentences:
   - '`0.2.7` · `2026-11-09` · Changelog order only (IR-F46): entries had been added at the top of a list that ran oldest-first, so it rose and fell by version; they now run newest-first throughout.'
-- source: chock-catalog base/protect-test-integrity/manifest.yaml
-  sentences:
-  - 'Agent: only if already in HEAD; it asks a person.'
-  - 'Runs: commit (incl. an agent''s commit: CHOCK_AGENT_COMMIT, CLAUDECODE=1, AI_AGENT or agent_commit_env), agent write (vs disk), turn''s end (vs HEAD).'
-  - Since chock 0.14.0 a waiver already committed in HEAD counts in the agent (tool use, the turn's end, an agent's commit), the same as block-test-skips; a waiver on a new line does not.
 - source: chock-catalog base/refname-filename-metachar/manifest.yaml
   sentences:
   - Paths a change adds or renames into (commit, agent writes), and branches and tags pushed (pre-push), with command substitution, an IFS expansion, a backtick, ; & | < >, a double quote, a backslash, a control or bidi character, a base64-decode shape, a leading dash or trailing space or dot in a segment, or a '..' segment; a ref also with a full commit id's shape.
@@ -698,12 +689,6 @@ upstream:
   - Added text only; English phrases; friction, not a boundary.
   - 'Nothing is skipped by location: chock''s installed copies (`.agents/policies/`, `.chock/`) and a catalog''s policy skill pages are judged like any instruction file, because an agent loads them too.'
   - 'One exception is the engine''s, not this script''s: it never runs a policy''s gate on that policy''s own installed folder (`.agents/policies/scan-instruction-files/`), whose eval suite carries the text it refuses; protect-agent-config guards that folder''s implementations/ only.'
-- source: chock-catalog base/scan-secret-files/manifest.yaml
-  sentences:
-  - Blocks; encrypted keys, notebook outputs and test, fixture, example, doc, lock and eval paths ask.
-  - A fixture path asks, as every fixture path does; the shared settings file and a same-named file outside a .claude folder are not touched.
-  - 'Friction, not a security boundary: flags files that are secrets by name or content -- private keys and key stores, Google service-account/OAuth JSON, kubeconfig users, AWS, npm, PyPI, netrc, git, pgpass, docker, Composer, NuGet, Maven credentials, tfstate/tfvars, non-template .env, framework secret files, browser stores, an agent''s local settings file (.claude/settings.local.json, whatever it holds).'
-  - 'Tests: test_scan_secret_files.py; eval cases tc-026 to tc-029.'
 - source: chock-catalog base/scan-secrets-entropy/manifest.yaml
   sentences:
   - 'Friction, not a security boundary: asks a person before a write adds secrets scan-secrets misses -- high-entropy values (16-150 chars) by secret-like keys, GitHub/npm tokens with valid checksums, Stripe test keys, Slack/AWS key-id shapes, Luhn-valid cards.'
