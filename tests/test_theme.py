@@ -33,6 +33,7 @@ CONTRAST_PAIRS = [
     ("on-accent", "accent-2"),
     ("on-primary", "primary"),
     ("on-highlight", "highlight"),
+    ("on-block", "block"),
     ("highlight-text", "bg"),
     ("highlight-text", "bg-2"),
     ("highlight-text", "panel"),
@@ -56,6 +57,8 @@ UI_PAIRS = [
     ("dash", "bg-2"),
     ("dash", "panel"),
     ("accent", "bg"),
+    ("block", "bg"),
+    ("block", "panel"),
 ]
 
 

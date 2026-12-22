@@ -178,16 +178,16 @@ def test_favicon_and_og_card_local_and_sized(built) -> None:
     assert (w, h) == (1200, 630)
 
 
-def test_favicon_uses_only_e10_tokens() -> None:
-    """The favicon's colours are E10 tokens from site.css, and no pre-E10 colour."""
+def test_favicon_uses_only_horizon_tokens() -> None:
+    """The favicon's colours are Horizon tokens from site.css, and no earlier colour."""
     css = (ROOT / "static" / "css" / "site.css").read_text(encoding="utf-8")
     root = css[css.index(":root {") :].split("}", 1)[0]
     tokens = {c.upper() for c in re.findall(r"#[0-9A-Fa-f]{6}\b", root)}
     svg = (ROOT / "static" / "favicon.svg").read_text(encoding="utf-8")
     used = {c.upper() for c in re.findall(r"#[0-9A-Fa-f]{3,8}\b", svg)}
-    assert {"#0B1B33", "#38BDF8", "#0EA5E9"} <= used
+    assert {"#0B1220", "#FFDF99", "#FFEDC9"} <= used
     assert used <= tokens
-    assert not used & {"#D9B45C", "#0D1626"}
+    assert not used & {"#D9B45C", "#0D1626", "#0B1B33", "#38BDF8", "#0EA5E9"}
     assert not re.search(r"rgb|hsl", svg)
 
 
@@ -229,13 +229,15 @@ def _png_pixel(data: bytes, x: int, y: int) -> tuple[int, int, int]:
     return tuple(prev[x * step : x * step + 3])
 
 
-def test_og_card_is_e10_navy_not_the_old_background() -> None:
-    """The social card is 1200x630 and its top-left corner is E10 navy, not the old #0D1626."""
+def test_og_card_is_horizon_night_not_an_old_background() -> None:
+    """The social card is 1200x630 and its top-left corner is the night sky, not an old navy."""
     data = (ROOT / "static" / "img" / "og-card.png").read_bytes()
     assert (int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")) == (
         1200,
         630,
     )
     pixel = _png_pixel(data, 40, 40)
-    assert pixel != (0x0D, 0x16, 0x26)
-    assert all(abs(got - want) <= 6 for got, want in zip(pixel, (15, 36, 71))), pixel
+    assert pixel not in ((0x0D, 0x16, 0x26), (0x0F, 0x24, 0x47))
+    assert all(abs(got - want) <= 6 for got, want in zip(pixel, (0x02, 0x04, 0x17))), (
+        pixel
+    )

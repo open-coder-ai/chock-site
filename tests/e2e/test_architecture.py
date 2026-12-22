@@ -132,7 +132,7 @@ CONTRAST_JS = """([fg, fgProp, bg, bgProp]) => {
 
 def test_figures_follow_the_site_theme_with_aa_text(page, site_url) -> None:
     """No per-figure theme button: each figure takes the site theme and its text passes AA."""
-    page_bg = "rgb(16, 37, 74)"
+    page_bg = "rgb(11, 18, 32)"
     page.set_viewport_size(DESKTOP)
     for diagram_id in IDS:
         page.goto(_url(site_url, diagram_id))

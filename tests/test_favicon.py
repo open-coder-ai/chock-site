@@ -101,7 +101,7 @@ def test_favicon_pixels_follow_the_svg_colours() -> None:
 
 def test_favicon_changes_when_the_svg_changes() -> None:
     svg = SVG.read_text(encoding="utf-8")
-    changed = svg.replace('fill="#0B1B33"', 'fill="#000000"')
+    changed = svg.replace('fill="#0B1220"', 'fill="#000000"')
     assert changed != svg
     w, _, rows = _rgba(_images(favicon.render_ico(changed))[-1][2])
     assert _pixel(rows, w, 2, w // 2) == (0, 0, 0, 255)
