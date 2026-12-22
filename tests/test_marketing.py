@@ -229,13 +229,15 @@ def _png_pixel(data: bytes, x: int, y: int) -> tuple[int, int, int]:
     return tuple(prev[x * step : x * step + 3])
 
 
-def test_og_card_is_e10_navy_not_the_old_background() -> None:
-    """The social card is 1200x630 and its top-left corner is E10 navy, not the old #0D1626."""
+def test_og_card_is_horizon_night_not_an_old_background() -> None:
+    """The social card is 1200x630 and its top-left corner is the night sky, not an old navy."""
     data = (ROOT / "static" / "img" / "og-card.png").read_bytes()
     assert (int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")) == (
         1200,
         630,
     )
     pixel = _png_pixel(data, 40, 40)
-    assert pixel != (0x0D, 0x16, 0x26)
-    assert all(abs(got - want) <= 6 for got, want in zip(pixel, (15, 36, 71))), pixel
+    assert pixel not in ((0x0D, 0x16, 0x26), (0x0F, 0x24, 0x47))
+    assert all(abs(got - want) <= 6 for got, want in zip(pixel, (0x02, 0x04, 0x17))), (
+        pixel
+    )
