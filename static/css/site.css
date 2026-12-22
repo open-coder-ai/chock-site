@@ -1,4 +1,4 @@
-/* chock.sh: the E10 look, navy and teal (RD-E10-1). Dark is the default; light is the companion. Self-hosted fonts. */
+/* chock.sh: the Horizon look, a night sky with gold as the only accent. One dark theme. Self-hosted fonts. */
 
 @font-face {
   font-family: "Schibsted Grotesk";
@@ -48,40 +48,46 @@
   src: url("/fonts/JetBrainsMono-Bold.woff2") format("woff2");
 }
 
-/* E10 dark: the site's one theme. */
+/* Horizon: a night sky, one sunrise, gold the only accent. The site's one theme. */
 :root {
-  --bg: #0B1B33;
-  --bg-2: #10254A;
-  --panel: #16284A;
-  --panel-2: #1B2F55;
-  --pill: #1B2F55;
-  --line: #2A3D63;
-  --line-2: #607198;
+  --bg: #020417;
+  --bg-2: #0B1220;
+  --panel: #141E33;
+  --panel-2: #1D2944;
+  --pill: #24305C;
+  --line: #2C3A57;
+  --line-2: #65759C;
   --text: #FFFFFF;
-  --body: #C7D2E3;
-  --muted: #94A3B8;
-  --accent: #38BDF8;
-  --accent-2: #0EA5E9;
-  --on-accent: #06182F;
-  --highlight-text: #7DD3FC;
-  --highlight-text-2: #60A5FA;
-  --primary: #38BDF8;
-  --on-primary: #06182F;
-  --highlight: #38BDF8;
-  --on-highlight: #06182F;
-  --ok: #5EEAD4;
-  --info: #8DB8F2;
-  --warn-bg: #E8C77A;
-  --warn-fg: #06182F;
-  --warn-text: #E8C77A;
-  --warns-bg: #F4A261;
-  --dash: #94A3B8;
-  --dots: #16284A;
-  --footer-bg: #081326;
+  --body: #D0DCF2;
+  --muted: #B3C0DA;
+  --accent: #FFDF99;
+  --accent-2: #FFEDC9;
+  --on-accent: #0B1220;
+  --highlight-text: #FFDF99;
+  --highlight-text-2: #FFEDC9;
+  --primary: #FFDF99;
+  --on-primary: #0B1220;
+  --highlight: #FFDF99;
+  --on-highlight: #0B1220;
+  /* Blocks, the strongest verdict, is the stars' blue: gold never stands for strength. */
+  --block: #B3CCFF;
+  --on-block: #0B1220;
+  --ok: #9FE3C4;
+  --info: #B3CCFF;
+  --warn-bg: #F1CF9B;
+  --warn-fg: #0B1220;
+  --warn-text: #F1CF9B;
+  --warns-bg: #F4B9B2;
+  --dash: #B3C0DA;
+  --dots: #141E33;
+  --footer-bg: #020417;
+  /* The night sky below the top of the page. */
+  --sky-mid: #101C40;
+  --sky-low: #2C4A84;
   /* Edges of pills and glass panels, and the glass panel's own shadow and fill. */
   --edge-soft: rgba(255, 255, 255, 0.18);
-  --glass-edge: rgba(255, 255, 255, 0.1);
-  --glass-fill: rgba(22, 40, 74, 0.86);
+  --glass-edge: rgba(255, 255, 255, 0.196);
+  --glass-fill: rgba(20, 30, 51, 0.9);
   --glass-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
   /* Vertical rhythm: the gap between blocks, and between items of one block. */
   --flow: 16px;
@@ -683,7 +689,7 @@ footer { background: var(--footer-bg); border-top: 1px solid var(--line); margin
   min-width: max-content;
 }
 
-.dist-block { flex: __SEG_BLOCK__; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--on-accent); }
+.dist-block { flex: __SEG_BLOCK__; background: var(--block); color: var(--on-block); }
 .dist-ask { flex: __SEG_ASK__; background: var(--warn-bg); color: var(--warn-fg); }
 .dist-warn { flex: __SEG_WARN__; background: var(--warns-bg); color: var(--warn-fg); }
 .dist-advise { flex: __SEG_ADVISE__; border: 1px dashed var(--dash); color: var(--body); }
@@ -1008,16 +1014,16 @@ footer { background: var(--footer-bg); border-top: 1px solid var(--line); margin
 
 .label .glyph { font-size: 10px; }
 
-.label-block { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--on-accent); }
+.label-block { background: var(--block); color: var(--on-block); }
 .label-ask { background: var(--warn-bg); color: var(--warn-fg); }
 .label-warn { background: var(--warns-bg); color: var(--warn-fg); }
 .label-advise { border: 1px dashed var(--dash); color: var(--body); }
-.label-commit { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--on-accent); }
+.label-commit { background: var(--block); color: var(--on-block); }
 .label-agent { border: 1px solid var(--accent); color: var(--accent); }
 
 .label-anchor { display: inline-flex; }
 
-.glyph-block { color: var(--accent); }
+.glyph-block { color: var(--block); }
 .glyph-ask { color: var(--warn-text); }
 .glyph-warn { color: var(--warn-text); }
 .glyph-advise { color: var(--muted); }
@@ -2304,7 +2310,7 @@ main .code-block > pre { margin: 0; background: none; border: 0; border-radius: 
   align-items: stretch;
   gap: 40px;
   min-height: 980px;
-  padding: 56px 0 64px;
+  padding: 56px 0 220px;
   background: none;
 }
 
@@ -2318,12 +2324,24 @@ main .code-block > pre { margin: 0; background: none; border: 0; border-radius: 
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  background: linear-gradient(160deg, #122A4F 0%, #0B1B33 50%, #081326 100%);
+  background: var(--bg);
 }
 
-.hero-wedge { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* The sunrise at the foot of the hero, faded into the sky above it. */
+.hero-sunrise {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  object-position: center bottom;
+  -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 86%, transparent);
+  mask-image: linear-gradient(transparent, #000 30%, #000 86%, transparent);
+}
+
 .hero-art-inner { position: relative; max-width: 1152px; height: 100%; margin: 0 auto; }
-.hero-wheel { position: absolute; right: 120px; top: 150px; width: 420px; height: 420px; filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.45)); }
+.hero-wheel { position: absolute; right: 120px; top: 56px; width: 420px; height: 420px; filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.45)); }
 
 .home .hero-text { display: flex; flex-direction: column; gap: 28px; align-self: start; }
 .home .hero-text > * { margin: 0; }
@@ -2506,8 +2524,8 @@ main .code-block > pre { margin: 0; background: none; border: 0; border-radius: 
 
 /* ready: the closing call to action */
 .home .cta { position: relative; isolation: isolate; margin: 0; padding: 120px 0; background: none; text-align: center; clip-path: none; box-shadow: none; border-radius: 0; }
-.home .cta::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; z-index: -2; background: linear-gradient(160deg, #122A4F 0%, #0B1B33 50%, #081326 100%); }
-.cta-wedge { position: absolute; bottom: 0; z-index: -1; height: 320px; background: linear-gradient(135deg, #0E7490, #0EA5E9 55%, #2563EB); }
+.home .cta::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; z-index: -2; background: linear-gradient(180deg, var(--bg), var(--sky-mid) 70%, var(--bg)); }
+.cta-wedge { position: absolute; bottom: 0; z-index: -1; height: 320px; background: linear-gradient(135deg, var(--sky-low), var(--sky-mid)); }
 .cta-wedge-right { right: calc(50% - 50vw); width: 460px; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
 .cta-wedge-left { left: calc(50% - 50vw); width: 300px; height: 200px; opacity: 0.35; clip-path: polygon(0 0, 0 100%, 100% 100%); }
 .home .cta h2 { font-size: 64px; line-height: 0.95; letter-spacing: -0.04em; }
@@ -2520,8 +2538,8 @@ main .code-block > pre { margin: 0; background: none; border: 0; border-radius: 
 }
 
 @media (max-width: 1000px) {
-  .home .hero-band { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 40px 0; }
-  .hero-art { opacity: 0.4; }
+  .home .hero-band { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 40px 0 170px; }
+  .hero-sunrise { height: 280px; }
   .home .demo { justify-self: stretch; max-width: none; }
   .home .split, .home .usecase, .duo { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .home .usecase { gap: 0; }

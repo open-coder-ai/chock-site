@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice">
+<defs>
+<radialGradient id="glow"><stop offset="0" stop-color="#FFDF99" stop-opacity="0.95"/><stop offset="0.12" stop-color="#F5A94E" stop-opacity="0.6"/><stop offset="0.45" stop-color="#C9742F" stop-opacity="0.18"/><stop offset="1" stop-color="#C9742F" stop-opacity="0"/></radialGradient>
+<radialGradient id="core"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.35" stop-color="#FFEDC9"/><stop offset="1" stop-color="#FFDF99" stop-opacity="0"/></radialGradient>
+<linearGradient id="earth" x1="0" y1="290" x2="0" y2="420" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2C4A84"/><stop offset="0.35" stop-color="#101C40"/><stop offset="1" stop-color="#020417"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7AB4FF" stop-opacity="0.2"/><stop offset="0.24" stop-color="#7AB4FF"/><stop offset="0.42" stop-color="#FFEDC9"/><stop offset="0.5" stop-color="#FFFFFF"/><stop offset="0.58" stop-color="#FFEDC9"/><stop offset="0.76" stop-color="#7AB4FF"/><stop offset="1" stop-color="#7AB4FF" stop-opacity="0.2"/></linearGradient>
+<filter id="soft" x="-5%" y="-60%" width="110%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<g fill="#B3CCFF"><circle cx="683" cy="237" r="0.9" opacity="0.8"/><circle cx="118" cy="232" r="1.2" opacity="0.35"/><circle cx="768" cy="265" r="0.7" opacity="0.8"/><circle cx="459" cy="230" r="0.7" opacity="0.55"/><circle cx="876" cy="232" r="0.7" opacity="0.35"/><circle cx="1148" cy="255" r="0.7" opacity="0.8"/><circle cx="273" cy="242" r="1.2" opacity="0.8"/><circle cx="1213" cy="231" r="1.2" opacity="0.8"/><circle cx="832" cy="231" r="0.7" opacity="0.35"/><circle cx="1160" cy="282" r="0.7" opacity="0.55"/><circle cx="878" cy="237" r="1.2" opacity="0.35"/><circle cx="1189" cy="247" r="1.2" opacity="0.8"/><circle cx="390" cy="234" r="1.2" opacity="0.8"/><circle cx="1328" cy="240" r="0.9" opacity="0.35"/><circle cx="1141" cy="273" r="0.7" opacity="0.8"/><circle cx="142" cy="267" r="0.7" opacity="0.55"/><circle cx="1413" cy="262" r="0.9" opacity="0.55"/><circle cx="973" cy="265" r="0.9" opacity="0.55"/><circle cx="633" cy="243" r="0.7" opacity="0.8"/><circle cx="519" cy="233" r="1.2" opacity="0.55"/><circle cx="1095" cy="259" r="0.9" opacity="0.8"/><circle cx="939" cy="246" r="1.2" opacity="0.35"/><circle cx="261" cy="260" r="0.9" opacity="0.35"/><circle cx="720" cy="237" r="0.9" opacity="0.55"/><circle cx="100" cy="270" r="0.7" opacity="0.8"/><circle cx="1193" cy="278" r="0.9" opacity="0.55"/><circle cx="737" cy="266" r="0.9" opacity="0.8"/><circle cx="954" cy="232" r="0.7" opacity="0.55"/><circle cx="990" cy="272" r="1.2" opacity="0.35"/><circle cx="144" cy="274" r="1.2" opacity="0.55"/></g>
+<ellipse cx="720" cy="292" rx="360" ry="150" fill="url(#glow)"/>
+<circle cx="720" cy="3500" r="3200" fill="url(#earth)"/>
+<circle cx="720" cy="3500" r="3200" fill="none" stroke="url(#rim)" stroke-width="12" opacity="0.7" filter="url(#soft)"/>
+<circle cx="720" cy="3500" r="3200" fill="none" stroke="url(#rim)" stroke-width="2"/>
+<ellipse cx="720" cy="301" rx="230" ry="5" fill="url(#core)"/>
+<circle cx="720" cy="298" r="22" fill="url(#core)"/>
+</svg>
