@@ -8,9 +8,11 @@ from .catalog import EVALS
 from .model import DemoCase, Incident, Policy
 from .pageparts import PageError
 
+VERDICTS = ("block", "ask")
 
-def _blocking_case(catalog: Path, policy: Policy, case_id: str) -> DemoCase:
-    """The named eval case of `policy`; it must exist and expect a block."""
+
+def _stopping_case(catalog: Path, policy: Policy, case_id: str) -> DemoCase:
+    """The named eval case of `policy`; it must exist and expect a block or an ask."""
     suite_file = catalog / policy.path / EVALS
     if not suite_file.is_file():
         raise PageError(f"demo: {policy.id} has no eval suite")
@@ -20,8 +22,11 @@ def _blocking_case(catalog: Path, policy: Policy, case_id: str) -> DemoCase:
     if case is None:
         raise PageError(f"demo: {policy.id} has no eval case {case_id}")
     execute = case.get("execute") or {}
-    if execute.get("expect") != "block":
-        raise PageError(f"demo: {policy.id} {case_id} does not expect a block")
+    verdict = execute.get("expect")
+    if verdict not in VERDICTS:
+        raise PageError(
+            f"demo: {policy.id} {case_id} does not expect a block or an ask"
+        )
     command = execute.get("command")
     files = {str(k): str(v) for k, v in (execute.get("files") or {}).items()}
     if not command and not files:
@@ -29,13 +34,14 @@ def _blocking_case(catalog: Path, policy: Policy, case_id: str) -> DemoCase:
     return DemoCase(
         policy=policy.id,
         case=case_id,
+        verdict=verdict,
         command=str(command) if command else None,
         files=files,
     )
 
 
 def load_demo(catalog: Path, data_dir: Path, policies: list[Policy]) -> list[DemoCase]:
-    """data/demo.yaml resolved against the catalog; a missing or non-block case fails."""
+    """data/demo.yaml resolved against the catalog; a missing or letting-through case fails."""
     raw = yaml.safe_load((data_dir / "demo.yaml").read_text(encoding="utf-8")) or {}
     by_id = {p.id: p for p in policies}
     cases = []
@@ -43,7 +49,7 @@ def load_demo(catalog: Path, data_dir: Path, policies: list[Policy]) -> list[Dem
         policy = by_id.get(entry["policy"])
         if policy is None:
             raise PageError(f"demo: {entry['policy']} is not a visible policy")
-        cases.append(_blocking_case(catalog, policy, str(entry["case"])))
+        cases.append(_stopping_case(catalog, policy, str(entry["case"])))
     if not cases:
         raise PageError("demo.yaml lists no cases")
     return cases

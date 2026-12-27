@@ -41,7 +41,7 @@ def _site_json(built) -> dict:
     return json.loads((built.out / "data" / "site.json").read_text(encoding="utf-8"))
 
 
-def test_demo_cases_come_from_blocking_eval_cases(built, catalog_path: Path) -> None:
+def test_demo_cases_come_from_stopping_eval_cases(built, catalog_path: Path) -> None:
     assert [c.policy for c in built.site.demo] == [
         "block-no-verify",
         "scan-secrets",
@@ -62,11 +62,29 @@ def test_demo_cases_come_from_blocking_eval_cases(built, catalog_path: Path) -> 
 def test_demo_has_no_invented_dialogue(built) -> None:
     text = _main_text(_home(built))
     for case in built.site.demo:
-        assert f"Refused by {case.policy}:" in text
+        if case.verdict == "block":
+            assert f"Refused by {case.policy}:" in text
     assert "BLOCKED" not in text
 
 
-def test_demo_build_fails_on_a_missing_or_non_block_case(
+def test_demo_line_says_refused_for_a_block(built) -> None:
+    case = next(c for c in built.site.demo if c.policy == "block-no-verify")
+    assert case.verdict == "block"
+    assert "Refused by block-no-verify:" in _main_text(_home(built))
+    assert "Asked by block-no-verify:" not in _main_text(_home(built))
+
+
+def test_demo_line_says_a_person_decides_for_an_ask(built) -> None:
+    case = next(c for c in built.site.demo if c.policy == "scan-secrets")
+    assert case.verdict == "ask"
+    words = "A person decides. A client that cannot ask refuses it. Asked by"
+    twin = (built.out / "index.md").read_text(encoding="utf-8")
+    for text in (_main_text(_home(built)), twin):
+        assert f"{words} scan-secrets:" in text
+        assert "Refused by scan-secrets:" not in text
+
+
+def test_demo_build_fails_on_a_missing_or_allowing_case(
     built, catalog_path: Path, tmp_path: Path
 ) -> None:
     data = _copy_data(tmp_path)
