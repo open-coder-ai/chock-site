@@ -177,7 +177,7 @@ policy line on it is computed from the catalog at build time.
 - `data/home.yaml`, under `landing:`: the page copy. The site shows no video.
 - `data/demo.yaml`: one entry per terminal-demo tab, a policy id and a case id from
   that policy's eval suite. The build fails if the case is missing or does not
-  expect a block.
+  expect a block or an ask.
 - `data/incidents.yaml`: the incident table. The build fails on a policy id that is not
   a visible catalog policy.
 - `static/js/home.js` (tabs) and `static/js/cost.js` (the cost calculator) are
