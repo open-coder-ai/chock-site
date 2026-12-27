@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "engine": "22c9da556d6f287c6a68597b2f83e36ca3fe7cc4",
+  "engine": "0e5e69483af8480a6c9aea6d3a5af2e1d940d54a",
   "examples": [
     {
       "step": 9,
       "of": 21,
       "command": "chock policies",
-      "output": "id               state    coverage                                                                                                                                                                                                         mandatory\nmy-block-marker  enabled  claude: enforced-at-commit + best-effort at tool use (live-run); copilot: enforced-at-commit + best-effort at tool use (live-run-partial); gemini: enforced-at-commit + best-effort at tool use (vendor-source)  no",
+      "output": "id               state    coverage                                                                                                                                                                                                 mandatory\nmy-block-marker  enabled  claude: enforced-at-commit + best-effort at tool use (live-run); copilot: enforced-at-commit + best-effort at tool use (live-run); gemini: enforced-at-commit + best-effort at tool use (vendor-source)  no",
       "exit": 0
     }
   ]

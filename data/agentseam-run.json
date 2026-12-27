@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "agentseam": "e7f65a0da835576f1b3f302bf561eafc9c9a8849",
+  "agentseam": "fb2ca9e96de30f290cdc2d94cd48f8e5573a6cbf",
   "examples": [
     {
       "step": 1,
       "of": 9,
       "command": "agentseam --version",
-      "output": "0.5.0",
+      "output": "0.6.0",
       "exit": 0
     },
     {
