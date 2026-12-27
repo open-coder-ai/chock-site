@@ -49,7 +49,10 @@ def test_demo_tabs_work_by_keyboard(page, site_url) -> None:
     assert page.evaluate("document.activeElement.id") == "tab-scan-secrets"
     visible = page.locator(".demo-case:visible")
     assert visible.count() == 1
-    assert "Refused by scan-secrets" in visible.inner_text()
+    assert (
+        "A person decides. A client that cannot ask refuses it. Asked by scan-secrets"
+        in visible.inner_text()
+    )
     assert ".env" in visible.inner_text()
     page.keyboard.press("End")
     assert tabs.nth(4).get_attribute("aria-selected") == "true"
