@@ -13,7 +13,7 @@
   --arch-code: var(--info);
   --arch-artifact: var(--muted);
   --arch-client: var(--ok);
-  --arch-log: var(--warn-fg);
+  --arch-log: var(--warns-bg);
 }
 
 .arch-kind-repo { --arch-kind: var(--arch-repo); }
