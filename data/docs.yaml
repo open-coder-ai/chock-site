@@ -123,6 +123,7 @@ pages:
     # stand in these sections word for word, so docs-drift catches a change in chock.
     checked:
       - {file: README.md, sections: ["Guardrails, not guarantees", FAQ for people and agents]}
+      - {file: README.md, sections: [Quick start]}
       # Reporting a vulnerability also feeds /.well-known/security.txt (sitegen/securitytxt.py).
       - {file: SECURITY.md, sections: [Reporting a vulnerability, Threat model]}
       - {file: docs/assurance-case.md, sections: [Top-level claim, "Residual risks, stated"]}
@@ -148,7 +149,7 @@ pages:
     intro: "This page lists the newest versions in chock's CHANGELOG.md. Each links to its entry in CHANGELOG.md at the pinned engine commit, where the full entries are."
     blocks: []
     prose:
-      - {file: CHANGELOG.md, first: 5, headings: true}
+      - {file: CHANGELOG.md, first: 6, headings: true}
   # COPY-2: wording and sources in data/landscape.yaml; the prose below is what its quotes cite.
   where-chock-sits:
     path: /docs/where-chock-sits/
@@ -792,7 +793,8 @@ texts:
         body:
           - "Chock sends nothing over the network when it enforces. Each check is a deterministic script, with no model call and no network access at enforcement time."
         sources:
-          - {file: README.md, quote: "no model call and no network access at enforcement time"}
+          - {file: README.md, quote: "enforcement makes no network calls."}
+          - {file: README.md, quote: "Shift left, with no model and no tokens"}
   cli_groups: {everyday: Everyday, authoring: Authoring, aliases: Pre-launch aliases}
   # DOCS-1: the per-command pages. Every fact on them comes from the engine's parser at
   # .framework-ref or from a run recorded by sitegen/cliexamples.py.

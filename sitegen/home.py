@@ -84,6 +84,11 @@ def _demo_input(land: dict[str, Any], case: Any) -> str:
     )
 
 
+def _verdict_words(land: dict[str, Any], case: Any) -> str:
+    """The words before the policy id: what the case's verdict does."""
+    return land["demo_asked" if case.verdict == "ask" else "demo_refused"]
+
+
 def _hero(site: Site, templates: Path, land: dict[str, Any], subs: dict) -> Safe:
     cases = []
     for case in site.demo:
@@ -92,7 +97,7 @@ def _hero(site: Site, templates: Path, land: dict[str, Any], subs: dict) -> Safe
             {
                 "ID": policy.id,
                 "INPUT": _demo_input(land, case),
-                "REFUSAL": f"{land['demo_refused']} {policy.id}: {policy.says}",
+                "REFUSAL": f"{_verdict_words(land, case)} {policy.id}: {policy.says}",
                 "LINK": land["demo_policy_link"],
             }
         )
@@ -586,7 +591,7 @@ def _twin(
     incidents = site.data["incidents"]
     demo = "".join(
         f"- {c.policy}: {md_code(_demo_input(land, c))} → "
-        f"{land['demo_refused']} {c.policy}: {md(_policy(site, c.policy).says)}\n"
+        f"{_verdict_words(land, c)} {c.policy}: {md(_policy(site, c.policy).says)}\n"
         for c in site.demo
     )
     tracks = "".join(

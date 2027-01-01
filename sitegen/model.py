@@ -64,10 +64,11 @@ class Policy:
 
 @dataclass
 class DemoCase:
-    """One home-page terminal tab: a blocking eval case taken from a policy's suite."""
+    """One home-page terminal tab: a block or ask eval case taken from a policy's suite."""
 
     policy: str
     case: str
+    verdict: str
     command: str | None
     files: dict[str, str]
 

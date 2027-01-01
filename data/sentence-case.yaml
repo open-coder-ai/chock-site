@@ -162,6 +162,3 @@ upstream:
   - source: chock-catalog base/token-efficiency/manifest.yaml
     starts:
     - 'avoid: wasting context window on low-signal'
-  - source: chock-catalog base/scan-secrets/manifest.yaml
-    starts:
-    - 'tc-001 changes from block to allow:'

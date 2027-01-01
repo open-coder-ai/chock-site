@@ -5,7 +5,7 @@
   "summary": "A person's stop on agents. It shows the files chock stop and chock stop --everywhere write, the hooks that read them, and the log lines a stop leaves.",
   "intro": "A stop is a file a person writes and every chock hook reads. While it is in force, the pre-tool stop check, the git dispatcher and the MCP gateway refuse the next action of an agent in scope, and each refusal is logged. Only a person at a terminal lifts it.",
   "pins": {
-    "chock": "22c9da556d6f287c6a68597b2f83e36ca3fe7cc4"
+    "chock": "8d18b8761351743b4839531fef9b17ed07ac1c00"
   },
   "canvas": {
     "width": 800,
