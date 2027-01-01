@@ -637,6 +637,11 @@ upstream:
 - source: chock-catalog base/pin-github-actions/manifest.yaml
   sentences:
   - '`0.0.8` · `2026-11-09` · Changelog order only (IR-F46): entries had been added at the top of a list that ran oldest-first, so it rose and fell by version; they now run oldest-first throughout.'
+# The catalog's published changelog, shown as written: one sentence, listed for its semicolon.
+# It goes out of this list when the catalog's wording changes.
+- source: chock-catalog base/protect-agent-config/manifest.yaml (changelog 0.8.3)
+  sentences:
+  - 'They are now tests in test_protect_agent_config_pyread.py with the shell named: from bash the three commands pass on Windows too; on Windows with the shell unnamed, unknown or PowerShell they are refused.'
 - source: chock-catalog base/protect-agent-config/manifest.yaml
   sentences:
   - 'Shell guard refuses writes to AGENTS.md, whole agent folders (.claude/, .cursor/, .codex/, .gemini/, .agents/, .chock/, ...), MCP/hook client configs (.mcp.json, ...), guardrails toggles, plugin install markers, chock.lock, hook files of Cline, Kiro, Augment, Windsurf and Devin (user and machine level), ~/.claude.json, Claude Code plugin roots, project config of Kilo Code, opencode, Factory, Amp, Continue and Goose, .git/{hooks,config}, policy implementations/: redirect, rm/mv/tee/sed -i, cp into, git checkout/restore, a write through a symlink; CLAUDE_CODE_PLUGIN_DIRS, claude --plugin-dir, chock resume (best effort).'
