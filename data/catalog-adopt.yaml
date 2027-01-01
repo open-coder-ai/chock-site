@@ -22,7 +22,7 @@ setup:
 steps:
   - {run: [chock, init, .]}
   - {run: [chock, add, protect-main-branch, --ref, __CATALOG_REF__]}
-  - {run: [chock, add, scan-secrets, --ref, __CATALOG_REF__, --verify-sha, 0cfb0893d2587da7ca254d089f3f042e5a5420664b155043f423e8cd36211211]}
+  - {run: [chock, add, scan-secrets, --ref, __CATALOG_REF__, --verify-sha, 8c1e9e2e0e1150347a53c11b97f527c6edc416f70643f78b64c2dbde442bbc03]}
   - {run: [chock, sync, --repo, ., --ci]}
   - {run: [git, commit, --allow-empty, -m, notes], exit: 1}
   - {run: [git, switch, -c, adopt-chock]}

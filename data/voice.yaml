@@ -468,7 +468,6 @@ upstream:
   - Any file is judged.
   - 'Blocks uses: of an action/reusable workflow at a movable ref (not a lowercase 40-hex SHA) and a docker:// image without @sha256, quoted, JSON or flow; an alias, escape or value off the uses line is refused.'
   - Install scan-secrets (commit, agent write) for secrets and verify-dependency-exists (opt-in; needs an allowlist) for dependencies.
-  - 'Pragma same line; agent: only if in HEAD; MCP gateway: never.'
   - 'Waiver: ''pragma: allowlist invisible-unicode'' same line; agent: HEAD only.'
 - source: chock-catalog CONTRIBUTING.md
   sentences:
@@ -543,9 +542,6 @@ upstream:
 - source: chock-catalog base/ask-credential-switching/manifest.yaml
   sentences:
   - 'Asks a person before a shell command switches the identity later commands act as: aws --profile, AWS_PROFILE= or AWS keys (also $env:), sts assume-role, configure set of a key; gcloud account, configuration, login or impersonation; az account set, az login as a principal or identity; kubectl use-context or set-credentials; writes to ~/.aws, ~/.config/gcloud, ~/.azure.'
-- source: chock-catalog base/block-curl-pipe-sh/manifest.yaml
-  sentences:
-  - 'Best-effort guard: refuses a download (curl, wget, iwr; ssh host cmd, scp/rsync/aws s3 cp to stdout) wired into a shell or interpreter (sh..fish, python, perl, ruby, node, php, lua, pwsh, deno, bun, su, source, eval, iex) by pipe, substitution or here-string, also inside bash -c/ssh/docker exec bodies, or downloaded then run with no checksum or signature step.'
 - source: chock-catalog base/block-fetch-exec-in-files/manifest.yaml
   sentences:
   - 'Warns (observe rollout) when a line added to a script, Dockerfile, Makefile, CI workflow or package.json wires a download into a code runner: curl/wget/aria2c/lynx/iwr/irm piped into a shell, python/perl/ruby/node/php/lua on stdin, pwsh or iex; bash -c, eval, source or a here-string of a $(...) or <(...) download; Dockerfile ADD of a URL without --checksum.'
@@ -699,9 +695,6 @@ upstream:
   sentences:
   - Everything else here stays advisory, and no rule text or claim is raised; the pointer is a see() and a references section.
   - Use when adding a chatbot or assistant surface, a generation endpoint, or an export path for model output.
-- source: chock-catalog registry.yaml (label text from chock src/chock/plugin/bundle_grade.py and the catalog's tools/label_honesty.py)
-  sentences:
-  - If the hook errors, the action goes through (vendor docs only, not witnessed)
 - source: chock-catalog tests/policies/test_guard_memory_writes_engine.py
   sentences:
   - Judges what a change adds.
